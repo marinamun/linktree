@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "@fontsource/borel";
 import "@fontsource/courier-prime";
 import logo from "/logo.png";
@@ -149,7 +150,9 @@ function App() {
         <img src={logo} alt="" className="home-photo" />
         <h1 className="home-name">@spanishgitana</h1>
 
-        <span className="home-link">NEW! Our mail club📮</span>
+        <Link to="/mail" className="home-link">
+          NEW! Our mail club 📮
+        </Link>
 
         {LINKS.map((link) => (
           <a
