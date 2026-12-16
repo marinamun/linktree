@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import "@fontsource/borel";
 import "@fontsource/courier-prime";
 import logo from "/logo.png";
