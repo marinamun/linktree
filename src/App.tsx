@@ -1,6 +1,8 @@
+import { Link } from "react-router-dom";
 import "./App.css";
 import "./styles/tailwind.css";
 import logo from "/logo.png";
+import Mail from "./Mail";
 
 function App() {
   return (
@@ -12,6 +14,7 @@ function App() {
             @spanishgitana
           </h1>
         </div>
+        <Link to="mail">Receive a letter in Spanish</Link>
         <a
           href="https://open.spotify.com/show/4KYtGSXTcR9dj22kuNy1Yg?si=t8pDJoLUQIKBT35ejbh_Ow&nd=1&dlsi=78633e8d365447ed"
           target="_blank"
