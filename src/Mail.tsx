@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import "@fontsource/borel";
 import "@fontsource/courier-prime";
 
@@ -48,6 +49,33 @@ const styles = `
   font-size: 18px;
   line-height: 1.6;
   text-align: left;
+}
+
+/* Small paper tag in the top left corner, back to all links */
+.mail .mail-back {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 4px 12px 2px;
+  border-radius: 10px 14px 9px 15px / 14px 9px 15px 10px;
+  background: var(--paper);
+  color: var(--wine);
+  font-size: 15px;
+  line-height: 1.6;
+  text-decoration: none;
+  transform: rotate(-2deg);
+  transition: transform 0.15s, color 0.15s;
+}
+
+.mail .mail-back:hover {
+  color: var(--red);
+  transform: rotate(0deg);
+}
+
+.mail .mail-back:focus-visible {
+  outline: 3px solid var(--paper);
+  outline-offset: 3px;
 }
 
 .mail-logo {
@@ -230,6 +258,7 @@ const styles = `
 
 @media (max-width: 480px) {
   .mail {
+    padding-top: 60px; /* room for the "All links" tag */
     padding-inline: 12px;
     font-size: 17px;
   }
@@ -340,6 +369,10 @@ const Mail = ({ thanks = false }: { thanks?: boolean }) => {
   return (
     <main className="mail">
       <style>{styles}</style>
+
+      <Link to="/" className="mail-back">
+        ← All links
+      </Link>
 
       <img src="/Spanish.png" alt="Slow Spanish Mail" className="mail-logo" />
 

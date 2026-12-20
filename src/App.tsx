@@ -13,8 +13,8 @@ const LINKS = [
     url: "https://www.youtube.com/channel/UCtCqI5Q9Jyn5MtU_Oqo2e6g",
   },
   {
-    text: "Podcast transcriptions with vocabulary lists",
-    url: "https://slow-and-clear-spanish-pod.beehiiv.com/",
+    text: "Podcast articles: transcription, vocabulary & more",
+    url: "https://www.slowandclearspanish.com/",
   },
   {
     text: "Instagram",
