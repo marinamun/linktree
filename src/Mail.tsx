@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
 import "@fontsource/borel";
 import "@fontsource/courier-prime";
 
@@ -25,10 +24,6 @@ const LETTERS = [
     link: "https://buy.stripe.com/28EbJ1f3Dgsa42Acuwb7y03",
   },
 ];
-
-// The code at the end of your YouTube link: youtube.com/watch?v=THIS_PART
-// While it is empty, the thank-you page shows no video
-const VIDEO_ID = "";
 
 const styles = `
 /* Colours taken from the Slow Spanish Mail logo */
@@ -241,15 +236,6 @@ const styles = `
   line-height: 1.5;
 }
 
-.mail-video {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  margin: 0 0 24px;
-  border: 4px solid var(--wine);
-  border-radius: 10px 14px 9px 15px / 14px 9px 15px 10px;
-}
 
 .mail-dots .mail-bye {
   margin-top: 30px;
@@ -334,58 +320,26 @@ const Invitation = () => (
   </>
 );
 
-const ThankYou = () => (
-  <>
-    <p className="mail-hand" lang="es">
-      ¡Gracias!
-    </p>
-    {VIDEO_ID && (
-      <>
-        <p>I made you a short video about this project:</p>
-        <iframe
-          className="mail-video"
-          src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}`}
-          title="About the Slow Spanish mail club"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allow="encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
-        />
-      </>
-    )}
-    <p>What happens now:</p>
-    <ul className="mail-list">
-      <li>I’ll email you to check your address</li>
-      <li>I’ll prepare your letter and sign it by hand</li>
-      <li>I’ll post it in the first week of January and email you that day</li>
-      <li>
-        It should arrive within 3 weeks, depending on the country you live in
-      </li>
-    </ul>
-  </>
-);
-
-// <Mail /> is the sales page, <Mail thanks /> is the page after buying
-const Mail = ({ thanks = false }: { thanks?: boolean }) => {
+// The sales page of the mail club
+const Mail = () => {
   return (
     <main className="mail">
       <style>{styles}</style>
 
-      <Link to="/" className="mail-back">
+      <a href="https://spanishgitana.com" className="mail-back">
         ← All links
-      </Link>
+      </a>
 
       <img src="/Spanish.png" alt="Slow Spanish Mail" className="mail-logo" />
 
       <h1 className="mail-title">
-        {thanks
-          ? "Your letter is on my list"
-          : "Try the first edition of our Slow Spanish mail club"}
+        Try the first edition of our Slow Spanish mail club
       </h1>
-      {!thanks && <p className="mail-deadline">Sign up until 31 December</p>}
+      <p className="mail-deadline">Sign up until 31 December</p>
 
       <div className="mail-paper">
         <div className="mail-dots">
-          {thanks ? <ThankYou /> : <Invitation />}
+          <Invitation />
 
           <p className="mail-hand mail-bye" lang="es">
             Muchas gracias, Marina

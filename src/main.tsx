@@ -3,14 +3,29 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./index.css";
 import App from "./App.tsx";
-import Mail from "./Mail.tsx";
+import Mail, { Listen } from "./Mail.tsx";
+
+// On slowspanishmail.com the mail club is the home page
+const isMail = window.location.hostname.endsWith("slowspanishmail.com");
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<App />} />
-        <Route path="/mail" element={<Mail />} />
+        {isMail ? (
+          <>
+            <Route path="/" element={<Mail />} />
+            <Route path="/enero" element={<Listen />} />
+            <Route path="*" element={<Mail />} />
+          </>
+        ) : (
+          <>
+            <Route path="/" element={<App />} />
+            {/* Kept so the mail pages still work on localhost */}
+            <Route path="/mail" element={<Mail />} />
+            <Route path="/enero" element={<Listen />} />
+          </>
+        )}
       </Routes>
     </BrowserRouter>
   </StrictMode>,
