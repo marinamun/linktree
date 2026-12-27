@@ -291,7 +291,7 @@ const Invitation = () => (
           <p>{letter.text}</p>
           <p className="mail-price">{letter.price}</p>
           <p className="mail-later">
-            First edition price, {letter.places}. Prices will go up later.
+            First edition price, prices will go up later.
           </p>
           <a
             href={letter.link}
