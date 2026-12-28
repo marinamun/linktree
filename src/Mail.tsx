@@ -1,9 +1,12 @@
 import { useState, type FormEvent } from "react";
 import "@fontsource/borel";
 import "@fontsource/courier-prime";
+import Waitlist from "./Waitlist";
 
 // Change to "Join the waiting list" while sales are not open yet
 const BUTTON_TEXT = "Get this letter";
+// false = the edition is full: the buttons open the waiting list instead of Stripe
+const SALES_OPEN = false;
 
 // Paste a payment link (or your waiting list form) in each "link"
 const LETTERS = [
@@ -261,7 +264,11 @@ const styles = `
 }
 `;
 
-const Invitation = () => (
+const Invitation = ({
+  onWaitlist,
+}: {
+  onWaitlist: (letter: string) => void;
+}) => (
   <>
     <p className="mail-hand" lang="es">
       ¡Hola!
@@ -293,15 +300,25 @@ const Invitation = () => (
           <p className="mail-later">
             First edition price, prices will go up later.
           </p>
-          <a
-            href={letter.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mail-button"
-            aria-label={`${BUTTON_TEXT}: ${letter.name}, ${letter.price}`}
-          >
-            {BUTTON_TEXT}
-          </a>
+          {SALES_OPEN ? (
+            <a
+              href={letter.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mail-button"
+            >
+              {BUTTON_TEXT}
+            </a>
+          ) : (
+            <button
+              type="button"
+              className="mail-button"
+              style={{ width: "100%", border: 0, cursor: "pointer" }}
+              onClick={() => onWaitlist(letter.name)}
+            >
+              {BUTTON_TEXT}
+            </button>
+          )}
         </section>
       ))}
     </div>
@@ -321,6 +338,8 @@ const Invitation = () => (
 
 // The sales page of the mail club
 const Mail = () => {
+  const [waitlist, setWaitlist] = useState("");
+
   return (
     <main className="mail">
       <style>{styles}</style>
@@ -338,7 +357,11 @@ const Mail = () => {
 
       <div className="mail-paper">
         <div className="mail-dots">
-          <Invitation />
+          <Invitation onWaitlist={setWaitlist} />
+
+          {waitlist && (
+            <Waitlist letter={waitlist} onClose={() => setWaitlist("")} />
+          )}
 
           <p className="mail-hand mail-bye" lang="es">
             Muchas gracias, Marina

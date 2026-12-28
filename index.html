@@ -8,6 +8,11 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Lets Netlify Forms detect the waiting list form. The real form is in Waitlist.tsx -->
+    <form name="waitlist" data-netlify="true" hidden>
+      <input type="email" name="email" />
+      <input type="text" name="letter" />
+    </form>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
